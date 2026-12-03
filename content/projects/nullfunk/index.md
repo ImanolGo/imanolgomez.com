@@ -79,16 +79,11 @@ the previous version, the compact format used 26–29 % fewer output tokens, ran
 faster on CPU and passed 7 of 8 constraint checks instead of 4. Without the model,
 a rule-based director built into the Rust core takes over instantly.
 
-{% <gallery> %}
+{% <gallery wide={true}> %}
 projects/nullfunk/prompt-directive.jpg | A prompt about orange dust in a dry basin turned into a JSON directive and laid out on the studio floor | A mood becomes a directive: here, microtonal D maqam bayati.
 projects/nullfunk/synth-overlay.jpg | The synth overlay with the genre bank, effect faders, screen modes, palettes and the prompt field | The synth overlay in the web studio.
 projects/nullfunk/android-synth.jpg | The Android app in landscape with the 28-genre picker, live effect faders and mood chips | The Android app, with the model running on the phone.
 projects/nullfunk/desktop-app.jpg | The native desktop app with the radio faceplate, genre selector and demo presets | The native desktop app.
-{% </gallery> %}
-
-{% <gallery> %}
-projects/nullfunk/poster-hero.jpg | Portrait poster of the NF-01 on a dark background with the NULL FUNK NF-01 title and four figures: 28 genres, 378 MB distilled DJ, 0 unsafe code, 100 % offline
-projects/nullfunk/poster-blueprint.jpg | Blueprint-style poster of the NF-01 with technical drawings and annotations
 {% </gallery> %}
 
 ## Stack & notes

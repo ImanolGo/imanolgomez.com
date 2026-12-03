@@ -159,7 +159,8 @@ Markdown works inside a callout.
 {% </callout> %}
 ```
 
-Non-string arguments need braces (`wide={true}`, not `wide=true`). An empty or missing `alt` fails the
+Non-string arguments need braces (`wide={true}`, not `wide=true`). `gallery` takes `wide={true}`
+too, to break its grid out to the container width. An empty or missing `alt` fails the
 build, and so does a `gallery` line without `| alt`. Originals can be large JPGs: `figure` emits
 AVIF + WebP `srcset`s at 640/960/1440/1920 px without upscaling, plus a same-format fallback.
 Keep videos under about 5 MB as H.264 MP4s; no file in git may exceed 10 MB.

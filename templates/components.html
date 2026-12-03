@@ -57,10 +57,11 @@
 {%- endcomponent figure %}
 
 
-{% component gallery() -%}
-{#- Body is one `path/to/image.jpg | alt text` per line; a third field is a caption. -#}
+{% component gallery(wide=false) -%}
+{#- Body is one `path/to/image.jpg | alt text` per line; a third field is a caption.
+    `wide={true}` breaks out to the container width, like a wide figure. -#}
 {%- if body | trim == "" -%}{{ throw(message="gallery: the body must list one `path | alt` per line") }}{%- endif -%}
-<div class="gallery">
+<div class="gallery{% if wide %} breakout{% endif %}">
 {%- for line in body | split(pat="\n") -%}
   {%- if line | trim != "" -%}
     {%- set parts = line | split(pat="|") -%}
@@ -69,7 +70,7 @@
     {%- set galt = parts[1] | trim -%}
     {%- set gcap = "" -%}
     {%- if parts | length > 2 -%}{%- set gcap = parts[2] | trim -%}{%- endif -%}
-    {{ <figure src={gsrc} alt={galt} caption={gcap} sizes="(min-width: 48rem) 50vw, 100vw" /> }}
+    {{ <figure src={gsrc} alt={galt} caption={gcap} sizes={wide | default(value=false) and "(min-width: 64rem) 32rem, (min-width: 48rem) 50vw, 100vw" or "(min-width: 48rem) 50vw, 100vw"} /> }}
   {%- endif -%}
 {%- endfor -%}
 </div>

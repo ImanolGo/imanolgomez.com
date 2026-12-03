@@ -247,6 +247,11 @@ figcaption {
   gap: var(--space-4);
 }
 
+// A wide gallery keeps two larger columns instead of growing to three.
+.gallery.breakout {
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
 // --- Callout ----------------------------------------------------------------
 
 .callout {

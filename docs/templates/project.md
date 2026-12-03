@@ -87,7 +87,8 @@ projects/<slug>/stage-02.jpg | Close-up of the fixtures | With an optional capti
 {% </gallery> %}
 ```
 
-One `path | alt` per line; a third field is the caption. Every line needs alt text.
+One `path | alt` per line; a third field is the caption. Every line needs alt text. Use
+`{% <gallery wide={true}> %}` to break the grid out to the container width, like a wide figure.
 
 ```md
 {{ <video src="projects/<slug>/clip.mp4" poster="projects/<slug>/poster.jpg" alt="What happens in the clip" caption="Optional caption" /> }}
