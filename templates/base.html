@@ -7,12 +7,12 @@
     {#
       Theme: the saved choice is applied before first paint so there is no flash
       of the wrong theme. Storage access is wrapped because it throws in some
-      privacy modes. Dark is the default; without JavaScript the button stays
-      hidden and the page simply stays dark.
+      privacy modes. Light (dusk) is the default; without JavaScript the button
+      stays hidden and the page simply stays light.
     #}
     <script>
       (function(){var r=document.documentElement;try{var s=localStorage.getItem("theme");if(s=="light"||s=="dark")r.dataset.theme=s}catch(e){}
-      function c(){return r.dataset.theme||"dark"}
+      function c(){return r.dataset.theme||"light"}
       function h(t){return t=="dark"?"Switch to light theme":"Switch to dark theme"}
       function go(){var b=document.querySelector("[data-theme-toggle]");if(!b)return;b.hidden=false;b.setAttribute("aria-label",h(c()));
       b.addEventListener("click",function(){var n=c()=="dark"?"light":"dark";r.dataset.theme=n;b.setAttribute("aria-label",h(n));try{localStorage.setItem("theme",n)}catch(e){}})}
@@ -20,15 +20,16 @@
     </script>
     {% block head %}{% endblock head %}
   </head>
-  <body>
+  <body{% block body_class %}{% endblock body_class %}>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="site-header__brand" href="{{ get_url(path='@/_index.md') }}">
-          {#- The light-trail mark, same drawing as static/favicon.svg. Colours come from tokens via CSS. -#}
-          <svg class="brand-mark" viewBox="2 9 28 14" width="28" height="14" aria-hidden="true" focusable="false"><defs><linearGradient id="brand-trail" x1="2" x2="30" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" class="brand-mark__tail"/><stop offset="1" class="brand-mark__head"/></linearGradient></defs><path d="M4 20C8 20 8 11 12 11S16 20 20 20S24 11 28 11" stroke="url(#brand-trail)"/></svg>
-          {{- config.title -}}
+          {#- The starling mark, same drawing as static/favicon.svg. The home page hides the name
+              visually, because the h1 right below already says it. -#}
+          <svg class="brand-mark" viewBox="1 8 30 19" width="30" height="19" aria-hidden="true" focusable="false"><path d="M30 9L19 26L14.5 18.5L2 14Q12 12 17.5 15.5Q22 10 30 9Z"/></svg>
+          <span class="site-header__name">{{ config.title }}</span>
         </a>
 
         {# Writing only appears once it has at least one published post. #}
@@ -63,9 +64,11 @@
     </header>
 
     <main id="main">
+      {% block frame %}
       <div class="container">
         {% block main %}{% endblock main %}
       </div>
+      {% endblock frame %}
     </main>
 
     <footer class="site-footer">

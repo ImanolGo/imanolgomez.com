@@ -51,5 +51,6 @@ github = "https://github.com/ImanolGo"
 # Writing stays out of the navigation until it has at least one published post.
 show_writing = false
 
-# Optional Phase 9 WebAssembly hero piece.
-hero_canvas = false
+# The live starlings in the home hero (static/murmuration.js). Set to false to
+# keep the sky without birds.
+hero_canvas = true

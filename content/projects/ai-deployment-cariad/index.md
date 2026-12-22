@@ -12,6 +12,7 @@ org = "CARIAD"
 location = "Berlin"
 role = "Technical Product Owner → Head of AI Deployment"
 featured = true
+home = "device"
 highlight = "AI models from research prototypes to production on a volume-production ADAS platform."
 confidential = true
 cover = "cover.jpg"

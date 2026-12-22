@@ -12,6 +12,7 @@ org = "Big Berlin Hack 2026"
 location = "Berlin"
 role = "Hackathon project, team of two"
 featured = true
+home = "device"
 confidential = false
 highlight = "A 378 MB distilled model turned 24 of 24 test prompts into valid music directives in 2.8 s on a laptop CPU, fully offline"
 cover = "cover.jpg"

@@ -12,6 +12,7 @@ org = "Open source"
 location = ""
 role = "Personal project"
 featured = true
+home = "bench"
 confidential = false
 highlight = "Prefix caching took one A40 from 2–3 to 6 concurrent agents, at a third to two fifths of the cost per task"
 cover = "cover.jpg"

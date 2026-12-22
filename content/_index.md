@@ -3,11 +3,8 @@ title = "Imanol Gómez"
 description = "Technical lead & AI engineer with 15+ years building production software, from automotive AI and medical devices to real-time and embedded systems."
 [extra]
 tagline = "I take AI out of the lab and put it into products."
-highlights = [
-  { label = "Hands-on engineering", value = "15+ years" },
-  { source = "current_role" },
-  { label = "Specialty", value = "Real-time & embedded AI" },
-]
+role = "Technical lead and AI engineer in Berlin, with 15+ years of hands-on engineering."
+light_intro = "Nine years of software for concept cars, a touring dance show, festival stages and museums."
 +++
 
 I build AI and embedded software that has to work in real time, in cars, in medical devices, and

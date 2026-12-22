@@ -202,3 +202,31 @@
   </a>
 </li>
 {%- endcomponent project_card %}
+
+{#
+  Home page project. No frame: picture, title, one concrete result. `p` is a page.
+  `lead` spans the row; `wide` crops the lead picture to a panorama.
+#}
+{% component work_item(p, lead=false, wide=false) -%}
+{%- set src = (p.path | trim_start(pat="/")) ~ ((not lead and p.extra?.cover_card) or p.extra.cover) -%}
+{%- if not p.extra?.cover_alt -%}{{ throw(message="work_item: `extra.cover_alt` is required") }}{%- endif -%}
+{%- set m = get_image_metadata(path=src) -%}
+{%- if wide -%}{%- set w = 2000 -%}{%- set h = 1000 -%}{%- elif lead -%}{%- set w = 1280 -%}{%- set h = 720 -%}{%- else -%}{%- set w = 840 -%}{%- set h = 560 -%}{%- endif -%}
+{#- Never upscale: shrink the target box to what the original can fill. -#}
+{%- if m.width < w -%}{%- set h = h * m.width // w -%}{%- set w = m.width -%}{%- endif -%}
+{%- set webp = resize_image(path=src, width=w, height=h, op="fill", format="webp", quality=80) -%}
+{%- set auto = resize_image(path=src, width=w, height=h, op="fill", format="auto", quality=80) -%}
+<li class="work{% if lead %} work--lead{% endif %}">
+  <a href="{{ p.permalink }}">
+    <picture>
+      <source type="image/webp" srcset="{{ webp.url }}">
+      <img src="{{ auto.url }}" width="{{ w }}" height="{{ h }}" alt="{{ p.extra.cover_alt }}" loading="lazy" decoding="async">
+    </picture>
+    <div class="work__text">
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.extra?.highlight or p.description }}</p>
+      <p class="work__org">{{ p.extra.org }}, {{ p.extra.period }}</p>
+    </div>
+  </a>
+</li>
+{%- endcomponent work_item %}

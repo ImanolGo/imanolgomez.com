@@ -11,6 +11,7 @@ period = "Jul 2019"
 org = "Studio Waldemeyer"
 role = "Light software, contracted by Studio Waldemeyer"
 featured = false
+home = "light"
 confidential = false
 highlight = "8,982 LED positions mapped in 3D across the car, inside and out"
 cover = "cover.jpg"

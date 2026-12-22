@@ -12,6 +12,7 @@ org = "Personal project"
 location = ""
 role = "Personal project"
 featured = true
+home = "device"
 highlight = "Vision answers in ~37 ms and the language model runs at ~30 tokens/s, all on the robot."
 confidential = false
 cover = "cover.jpg"

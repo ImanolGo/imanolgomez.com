@@ -12,6 +12,7 @@ org = "ProtoPixel"
 location = "Barcelona"
 role = "Main software, commissioned by ProtoPixel"
 featured = true
+home = "light"
 confidential = false
 highlight = "Live traffic and weather data driving real-time visuals across 170 m of LEDs"
 cover = "cover.jpg"

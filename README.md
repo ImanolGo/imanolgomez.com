@@ -212,12 +212,14 @@ the repo; for the generic PDF use `CV_PHONE="+49 ..." scripts/build-cv.sh` only 
 send, not the one you commit.
 
 ### Brand mark, business card and link-preview image
-The mark is a light trail that fades in from the left, like a long exposure. It is drawn in
-`static/favicon.svg` and inline in the site header (`templates/base.html`, coloured by
-`--accent` in `sass/_layout.scss`). Keep the path the same in all places.
+The mark is a starling in flight, a nod to *Murmur* and the flocking projects. It is drawn in
+`static/favicon.svg`, `templates/base.html` (header, coloured with tokens in
+`sass/_layout.scss`) and `design/og-image/og.html`. Keep the path the same in all places.
+`static/apple-touch-icon.png` is the favicon at 180×180 on a square background.
+The printed business card in `design/business-card/` still carries the earlier light-trail mark.
 
 - `design/og-image/og.html` is the source of `static/og-default.png` (1200×630):
-  `chromium --headless --hide-scrollbars --window-size=1200,630 --screenshot=static/og-default.png design/og-image/og.html`
+  `chromium --headless --hide-scrollbars --window-size=1200,630 --allow-file-access-from-files --virtual-time-budget=2000 --screenshot=static/og-default.png design/og-image/og.html`
 - `design/business-card/card.html` is the business card, 85×55 mm with 3 mm bleed, front and
   back as two pages. The QR code links to https://imanolgomez.com:
   `chromium --headless --no-pdf-header-footer --print-to-pdf=business-card.pdf design/business-card/card.html`
@@ -248,3 +250,16 @@ Original writing is © Imanol Gómez. Photos, videos and other supplied assets m
 belong to their credited photographers, studios or companies, including CARIAD.
 They are not covered by the intended code license. See [docs/CONTENT.md](docs/CONTENT.md)
 and the page credits for sources; do not assume the media is licensed for reuse.
+
+## Home page
+
+Projects appear on the home page through `extra.home` in their front matter:
+`"device"` (AI that runs on the device), `"light"` (Before that, light) or `"bench"`
+(Measured in the open, text only). Order follows `weight`; `extra.home_lead = true` puts a
+light project first. In `data/talks.toml`, `portrait = true` picks the photo beside the talks.
+
+The starlings are `static/murmuration.js`: plain canvas, no dependencies. They pause off
+screen and on request, thin out on slow devices, and show one still frame under
+`prefers-reduced-motion`. `hero_canvas = false` in `config.toml` turns them off.
+
+The default theme is light (dusk); the header toggle switches to dark (night).
