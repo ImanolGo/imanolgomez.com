@@ -1,7 +1,8 @@
 // The starlings in the home hero. Plain 2D canvas, no dependencies.
 // Each bird follows its nearest neighbours, the flock is drawn to a drifting
 // roost, and the pointer acts as the falcon. Pauses off screen, in a hidden tab
-// or on request; reduced motion gets one still frame.
+// or on request; reduced motion gets one still frame. Nothing runs until the page
+// has loaded, and the flock is prepared in short slices to keep the page responsive.
 (() => {
   const hero = document.querySelector("[data-flock]");
   const cv = hero && hero.querySelector("canvas");
@@ -10,7 +11,7 @@
   const btn = hero.querySelector("[data-flock-toggle]");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const R = 24, R2 = R * R, SEP2 = 196;
-  let W, H, n = 0, cap = 1500, cost = 0, count = 0, t = 40, b, falcon = null, seen = true, paused = false, raf = 0, last = 0;
+  let W, H, n = 0, cost = 0, count = 0, warming = 0, t = 40, b, falcon = null, seen = true, paused = false, raf = 0, last = 0;
 
   function size() {
     const w = hero.clientWidth, h = hero.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
@@ -18,9 +19,8 @@
     W = w; H = h;
     cv.width = w * d; cv.height = h * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    const want = Math.round(Math.min(cap, Math.max(480, w * 1.05)));
-    if (want !== n) seed(want);
-    if (!raf) draw();
+    // A flying flock follows the roost to its new place; a still one starts again.
+    if (!raf) seed(n || (w > 760 ? Math.round(Math.min(1500, w * 0.8)) : 240));
   }
 
   function roost() {
@@ -43,7 +43,18 @@
       b[i + 2] = c[2] + (Math.random() - 0.5) * 90;
       b[i + 3] = 1.6 + Math.random(); b[i + 4] = Math.random() - 0.5; b[i + 5] = Math.random() - 0.5;
     }
-    for (let s = 0; s < 150; s++) step();
+    if (!warming) setTimeout(warm);
+    warming = 150;
+  }
+
+  // Let the flock take shape before it is shown, a few milliseconds at a time.
+  function warm() {
+    const end = performance.now() + 6;
+    do step(); while (--warming && performance.now() < end);
+    if (warming) { setTimeout(warm); return; }
+    draw();
+    hero.dataset.flock = "live";
+    sync();
   }
 
   const key = (x, y, z) => ((x + 512) << 20) | ((y + 512) << 10) | (z + 512);
@@ -134,16 +145,15 @@
     // Slow device: let some birds go rather than drop frames.
     cost += performance.now() - begin;
     if (++count === 40) {
-      if (cost / count > 7 && n > 320) cap = n = Math.max(320, Math.round(n * 0.8));
+      if (cost / count > 7 && n > 160) n = Math.max(160, Math.round(n * 0.8));
       cost = count = 0;
     }
   }
 
   function sync() {
-    const run = seen && !paused && !still.matches && !document.hidden;
+    const run = !warming && seen && !paused && !still.matches && !document.hidden;
     if (run && !raf) raf = requestAnimationFrame(frame);
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
-    btn.hidden = still.matches;
   }
 
   hero.addEventListener("pointermove", (e) => {
@@ -158,8 +168,12 @@
   });
   document.addEventListener("visibilitychange", sync);
   still.addEventListener("change", sync);
-  new MutationObserver(() => { if (!raf) draw(); }).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  new ResizeObserver(size).observe(hero);
-  new IntersectionObserver((e) => { seen = e[0].isIntersecting; sync(); }).observe(hero);
-  size(); sync();
+  new MutationObserver(() => { if (!raf && !warming) draw(); }).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  function start() {
+    size();
+    new ResizeObserver(size).observe(hero);
+    new IntersectionObserver((e) => { seen = e[0].isIntersecting; sync(); }).observe(hero);
+  }
+  if (document.readyState === "complete") start();
+  else addEventListener("load", () => setTimeout(start), { once: true });
 })();
