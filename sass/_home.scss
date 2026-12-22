@@ -30,6 +30,13 @@
   border-color: currentColor;
 }
 
+// On the sky the accent is too close to the background for a focus ring.
+.sky,
+.home .site-header,
+.home .skip-link {
+  --focus-ring: var(--text);
+}
+
 .home main {
   padding-block-start: 0;
 }
@@ -52,6 +59,15 @@
   height: 100%;
   color: var(--bird);
   pointer-events: none;
+}
+
+.sky__flock {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+[data-flock="live"] .sky__flock {
+  opacity: 1;
 }
 
 .sky__reeds {
@@ -123,9 +139,31 @@
   border-color: var(--accent);
 }
 
+// Describes the birds, so it only shows with them. It keeps its space either way.
 .sky__note {
+  visibility: hidden;
   margin-block-start: var(--space-7);
   font-size: var(--text-sm);
+}
+
+[data-flock="live"] .sky__note {
+  visibility: visible;
+}
+
+.sky__falcon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky__note button {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sky__falcon {
+    display: inline;
+  }
 }
 
 .sky__note a {

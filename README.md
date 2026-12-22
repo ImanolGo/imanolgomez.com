@@ -258,8 +258,8 @@ Projects appear on the home page through `extra.home` in their front matter:
 (Measured in the open, text only). Order follows `weight`; `extra.home_lead = true` puts a
 light project first. In `data/talks.toml`, `portrait = true` picks the photo beside the talks.
 
-The starlings are `static/murmuration.js`: plain canvas, no dependencies. They pause off
-screen and on request, thin out on slow devices, and show one still frame under
+The starlings are `static/murmuration.js`: plain canvas, no dependencies. They start
+once the page has loaded, pause off screen and on request, thin out on slow devices, and show one still frame under
 `prefers-reduced-motion`. `hero_canvas = false` in `config.toml` turns them off.
 
 The default theme is light (dusk); the header toggle switches to dark (night).
