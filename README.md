@@ -216,7 +216,7 @@ The mark is a starling in flight, a nod to *Murmur* and the flocking projects. I
 `static/favicon.svg`, `templates/base.html` (header, coloured with tokens in
 `sass/_layout.scss`) and `design/og-image/og.html`. Keep the path the same in all places.
 `static/apple-touch-icon.png` is the favicon at 180×180 on a square background.
-The printed business card in `design/business-card/` still carries the earlier light-trail mark.
+The business card in `design/business-card/` uses the same path in its own print colours.
 
 - `design/og-image/og.html` is the source of `static/og-default.png` (1200×630):
   `chromium --headless --hide-scrollbars --window-size=1200,630 --allow-file-access-from-files --virtual-time-budget=2000 --screenshot=static/og-default.png design/og-image/og.html`
