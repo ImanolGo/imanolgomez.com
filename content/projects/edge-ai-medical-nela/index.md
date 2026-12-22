@@ -12,6 +12,7 @@ org = "NELA by Carepath Technologies"
 location = "Berlin"
 role = "Tech Lead – Hardware & Firmware"
 featured = true
+home = "device"
 confidential = false
 highlight = "250 devices produced and shipped to 50 patients for clinical trials"
 cover = "cover.jpg"

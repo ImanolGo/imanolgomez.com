@@ -12,6 +12,7 @@ org = "Open source"
 location = ""
 role = "Personal project"
 featured = false
+home = "bench"
 highlight = "2.9% contradiction rate across evaluation runs, at $0.03 per run."
 confidential = false
 cover = "cover.jpg"

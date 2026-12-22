@@ -1,106 +1,117 @@
 {% extends "base.html" %}
 
-{% block main %}
+{% block head %}{% if config.extra.hero_canvas %}<script src="{{ get_url(path='murmuration.js', cachebust=true) }}" defer></script>{% endif %}{% endblock head %}
+{% block body_class %} class="home"{% endblock body_class %}
+
+{% block frame %}
 {% set experience = load_data(path="data/experience.toml") %}
-<header class="home-hero">
-  <div class="home-hero__identity">
-    <p class="eyebrow">{{ config.extra.short_description }}</p>
+{% set projects = get_section(path="projects/_index.md") %}
+{#- Which project goes where is front matter: `extra.home` is "device", "light" or "bench". -#}
+{%- set device = [p for p in projects.pages if p.extra?.home == "device"] -%}
+{%- set light_lead = [p for p in projects.pages if p.extra?.home == "light" and p.extra?.home_lead] -%}
+{%- set light_rest = [p for p in projects.pages if p.extra?.home == "light" and not p.extra?.home_lead] -%}
+{%- set light = [...light_lead, ...light_rest] -%}
+{%- set bench = [p for p in projects.pages if p.extra?.home == "bench"] -%}
+
+<header class="sky" data-flock>
+  {% if config.extra.hero_canvas %}<canvas class="sky__flock" aria-hidden="true"></canvas>{% endif %}
+  <svg class="sky__reeds" viewBox="0 0 1200 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><path d="M812 90Q816 50 829 22M838 90Q838 60 832 38M866 90Q872 40 890 8M902 90Q900 66 893 50M951 90Q955 56 966 30M978 90Q984 44 1003 14M1012 90Q1011 62 1003 44M1048 90Q1053 50 1067 20M1092 90Q1092 60 1084 36M1118 90Q1126 38 1146 4M1160 90Q1163 58 1172 34"/><path class="sky__heads" d="M826 30L830 16M886 18L892 3M963 38L968 24M999 23L1006 8M1063 30L1069 14M1141 15L1149 -1"/></svg>
+  <div class="container">
     <h1>{{ section.title }}</h1>
-    {#- A trailing full stop is drawn in the accent colour, like the section headings. -#}
-    {%- set tagline = section.extra.tagline %}
-    <p class="home-tagline">{% if tagline is ending_with(pat=".") %}{{ tagline | truncate(length=(tagline | length) - 1, end="") }}<span class="heading-dot" aria-hidden="true">.</span>{% else %}{{ tagline }}{% endif %}</p>
-    <nav class="cta-row" aria-label="Explore my work">
-      <a class="btn btn--primary" href="#selected-work">View work {{ <icon name="down" /> }}</a>
-      <a class="btn" href="{{ get_url(path='cv/imanol-gomez-cv.pdf') }}" download>Download CV <span class="btn__detail">(PDF)</span> {{ <icon name="down" /> }}</a>
-    </nav>
-  </div>
-  <div class="home-hero__intro">
-    <p class="eyebrow">Based in Berlin</p>
-    <div class="prose">{{ section.content | safe }}</div>
-    <nav class="contact-links" aria-label="Contact and profiles">
-      {% if config.extra.email %}<a href="mailto:{{ config.extra.email }}">Email {{ <icon name="external" /> }}</a>{% endif %}
-      {% if config.extra.linkedin %}<a href="{{ config.extra.linkedin }}">LinkedIn {{ <icon name="external" /> }}</a>{% endif %}
-      {% if config.extra.github %}<a href="{{ config.extra.github }}">GitHub {{ <icon name="external" /> }}</a>{% endif %}
-    </nav>
+    <div class="sky__row">
+      <div>
+        <p class="sky__tagline">{{ section.extra.tagline }}</p>
+        <p class="sky__role">{{ section.extra.role }}</p>
+      </div>
+      <nav class="cta-row" aria-label="Explore my work">
+        <a class="btn btn--primary" href="#work">View work</a>
+        <a class="btn" href="{{ get_url(path='cv/imanol-gomez-cv.pdf') }}" download>Download CV (PDF)</a>
+      </nav>
+    </div>
+    {% if config.extra.hero_canvas %}<p class="sky__note">Starlings, simulated live. Your pointer is the falcon. <a href="{{ get_url(path='@/projects/murmuration-gpu/index.md') }}">How I built the GPU version</a> <button type="button" data-flock-toggle hidden>Pause</button></p>{% endif %}
   </div>
 </header>
 
-<dl class="home-facts" aria-label="Background at a glance">
-  {% for fact in section.extra.highlights %}
-  {% if fact?.source == "current_role" and (experience.org | length) > 0 %}
-  {% set current = experience.org[0] %}
-  {% if current.roles[0]?.team_size %}
-  <div><dt>Current team at {{ current.name }}</dt><dd>{{ current.roles[0].team_size }} engineers</dd></div>
-  {% else %}
-  <div><dt>Currently at {{ current.name }}</dt><dd>{{ current.roles[0].role }}</dd></div>
-  {% endif %}
-  {% elif not fact?.source %}
-  <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
-  {% endif %}
-  {% endfor %}
-</dl>
+<div class="container">
+  <section class="intro" aria-label="Introduction">
+    <div class="intro__text">{{ section.content | safe }}</div>
+    <nav class="contact-links" aria-label="Contact and profiles">
+      <a href="mailto:{{ config.extra.email }}">Email</a>
+      <a href="{{ config.extra.linkedin }}">LinkedIn</a>
+      <a href="{{ config.extra.github }}">GitHub</a>
+    </nav>
+  </section>
 
-{% set projects = get_section(path="projects/_index.md") %}
-{%- set featured = [p for p in projects.pages if p.extra?.featured] -%}
-{% if featured | length > 0 %}
-<section class="home-section" aria-labelledby="selected-work">
-  <div class="section-heading">
-    <h2 id="selected-work">Selected work<span class="heading-dot" aria-hidden="true">.</span></h2>
-    <a class="text-link" href="{{ get_url(path='@/projects/_index.md') }}">All work {{ <icon name="arrow" /> }}</a>
-  </div>
-  <ul class="card-grid card-grid--selected">
-    {%- for p in featured[:6] %}
-    {% set cover = "" %}
-    {% if p.extra?.cover %}{% set cover = (p.path | trim_start(pat="/")) ~ (p.extra?.cover_card or p.extra.cover) %}{% endif %}
-    {% set stack = p.extra?.stack or [] %}
-    {{ <project_card
-         title={p.title}
-         url={p.permalink}
-         cover={cover}
-         cover_alt={p.extra?.cover_card_alt or p.extra?.cover_alt or ""}
-         description={p.description or ""}
-         period={p.extra?.period or ""}
-         org={p.extra?.org or ""}
-         tags={p.taxonomies?.tags | default(value=[]) | join(sep=", ")}
-         stack={stack[:4] | join(sep=" · ")}
-         highlight={p.extra?.highlight or ""}
-          confidential={p.extra?.confidential or false}
-          cover_public={p.extra?.cover_public or false}
-         lead={loop.first} /> }}
-    {%- endfor %}
-  </ul>
-</section>
-{% endif %}
+  <section class="home-section" aria-labelledby="work">
+    <h2 id="work">AI that runs on the device</h2>
+    <ul class="works">
+      {%- for p in device %}
+      {{ <work_item p={p} lead={loop.first} /> }}
+      {%- endfor %}
+    </ul>
+  </section>
+</div>
 
-<section class="home-section" aria-labelledby="talks">
-  <div class="section-heading">
-    <h2 id="talks">Talks &amp; workshops<span class="heading-dot" aria-hidden="true">.</span></h2>
-    <a class="text-link" href="{{ get_url(path='@/cv.md') }}#cv-talks">All talks {{ <icon name="arrow" /> }}</a>
+<section class="stage" aria-labelledby="light">
+  <div class="container">
+    <div class="stage__head">
+      <h2 id="light">Before that, light</h2>
+      <p>{{ section.extra.light_intro }}</p>
+    </div>
+    <ul class="works works--stage">
+      {%- for p in light %}
+      {{ <work_item p={p} lead={loop.first} wide={loop.first} /> }}
+      {%- endfor %}
+    </ul>
   </div>
-  {% set compact = true %}{% set level = 3 %}
-  {% include "partials/talks.html" %}
 </section>
 
-{% if experience.org | length > 0 %}
-<section class="home-section home-experience" aria-labelledby="experience">
-  <div class="home-experience__intro">
-    <p class="eyebrow">The path so far</p>
-    <h2 id="experience">Built in<br>real time<span class="heading-dot" aria-hidden="true">.</span></h2>
-    <p>From live systems to production AI.</p>
-    <a class="text-link" href="{{ get_url(path='@/cv.md') }}">Full experience {{ <icon name="arrow" /> }}</a>
-  </div>
-  <ol class="timeline timeline--compact">
-    {%- for o in experience.org %}
-    <li class="timeline__group">
-      <p class="timeline__period">{{ o.roles[0].start }} – {{ o.roles[0].end }}</p>
-      <div>
-        <p class="timeline__org">{{ o.name }}{% if o.location %} <span class="timeline__location">· {{ o.location }}</span>{% endif %}</p>
-        <p class="timeline__role-title">{{ o.roles[0].role }}</p>
-        {%- if o.roles | length > 1 %}<p class="timeline__note">At {{ o.name }} since {{ o.roles[o.roles | length - 1].start }}</p>{% endif %}
-      </div>
-    </li>
-    {%- endfor %}
-  </ol>
-</section>
-{% endif %}
-{% endblock main %}
+<div class="container">
+  <section class="home-section" aria-labelledby="bench">
+    <h2 id="bench">Measured in the open</h2>
+    <ul class="bench">
+      {%- for p in bench %}
+      <li><a href="{{ p.permalink }}"><h3>{{ p.title }}</h3><p>{{ p.extra?.highlight or p.description }}</p></a></li>
+      {%- endfor %}
+    </ul>
+    <p class="home-more"><a href="{{ get_url(path='@/projects/_index.md') }}">All {{ projects.pages | length }} projects</a></p>
+  </section>
+
+  <section class="home-section" aria-labelledby="experience">
+    <h2 id="experience">The path so far</h2>
+    {#- Each block is as wide as the years it covers. -#}
+    <ol class="path">
+      {%- for o in experience.org | reverse %}
+      {%- set from = o.roles[o.roles | length - 1].start | split(pat=" ") | last | int -%}
+      {%- if o.roles[0].end == "present" %}{% set to = now() | date(format="%Y") | int %}{% else %}{% set to = o.roles[0].end | split(pat=" ") | last | int %}{% endif %}
+      <li style="--years:{{ to - from }}">
+        <p class="path__years">{{ from }} to {% if o.roles[0].end == "present" %}now{% else %}{{ to }}{% endif %}</p>
+        <h3>{{ o.name }}</h3>
+        <p>{{ o.roles[0].role }}{% if o.roles[0]?.team_size %}, leading {{ o.roles[0].team_size }} engineers{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="home-more"><a href="{{ get_url(path='@/cv.md') }}">Full CV</a></p>
+  </section>
+
+  {% set talks = load_data(path="data/talks.toml") %}
+  <section class="home-section speaking" aria-labelledby="talks">
+    {%- for t in talks.talk %}{% if t?.portrait %}
+    {{ <figure src={t.image} alt={t.alt} caption={t.credit} sizes="(min-width: 48rem) 30rem, 100vw" /> }}
+    {% endif %}{% endfor %}
+    <div>
+      <h2 id="talks">Talks and workshops</h2>
+      <ul class="bench bench--talks">
+        {%- for t in talks.talk %}{% if t?.featured %}
+        <li>
+          <h3>{{ t.title }}</h3>
+          <p>{{ t.kind }} at {{ t.event }}. {{ t.place }}, {{ t.date }}.
+          {%- if t?.links %} <a href="{{ t.links[0].url }}">{{ t.links[0].label }}</a>{% endif %}</p>
+        </li>
+        {% endif %}{% endfor %}
+      </ul>
+      <p class="home-more"><a href="{{ get_url(path='@/cv.md') }}#cv-talks">All talks</a></p>
+    </div>
+  </section>
+</div>
+{% endblock frame %}

@@ -1,0 +1,375 @@
+// Home page: a sky with starlings, then the work.
+
+.home .site-header {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  border: 0;
+}
+
+.home .site-header :is(a, button) {
+  color: var(--text);
+}
+
+// The h1 below says the name; keep it for screen readers only.
+.home .site-header__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home .site-header .brand-mark {
+  width: 2.5em;
+  fill: currentColor;
+}
+
+.home .theme-toggle {
+  border-color: currentColor;
+}
+
+.home main {
+  padding-block-start: 0;
+}
+
+.sky {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(36rem, 94svh, 58rem);
+  padding-block: 7rem var(--space-5);
+  overflow: hidden;
+  background: linear-gradient(var(--sky-1), var(--sky-2) 42%, var(--sky-3) 78%, var(--sky-4));
+}
+
+.sky__flock,
+.sky__reeds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--bird);
+  pointer-events: none;
+}
+
+.sky__reeds {
+  inset-block-start: auto;
+  display: none;
+  inset-inline-start: auto;
+  width: 58%;
+  height: auto;
+  overflow: visible;
+  color: var(--text);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  opacity: 0.75;
+}
+
+.sky__heads {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.sky > .container {
+  position: relative;
+}
+
+.sky h1 {
+  margin-inline-start: -0.045em;
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: initial;
+}
+
+.sky__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-block-start: var(--space-5);
+}
+
+.sky__tagline {
+  font-size: var(--text-statement);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sky__row .sky__role {
+  margin-block-start: var(--space-2);
+}
+
+.sky .btn:not(.btn--primary) {
+  background: none;
+  border-color: currentColor;
+}
+
+.sky .btn--primary {
+  color: var(--bg);
+  background-color: var(--text);
+  border-color: var(--text);
+}
+
+.sky .btn:hover {
+  color: var(--bg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.sky__note {
+  margin-block-start: var(--space-7);
+  font-size: var(--text-sm);
+}
+
+.sky__note a {
+  text-decoration-color: currentColor;
+}
+
+.sky__note a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+.sky__note button {
+  padding: var(--space-1) var(--space-2);
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-8);
+}
+
+.intro__text {
+  max-width: 52rem;
+  font-size: var(--text-xl);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.contact-links a,
+.home-more a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+
+.home .home-section,
+.stage {
+  margin-block-start: clamp(4.5rem, 9vw, 8rem);
+}
+
+.home h2 {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  scroll-margin-block-start: var(--space-6);
+}
+
+.home h3 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.home-more {
+  margin-block-start: var(--space-5);
+}
+
+// Projects: picture and words, no frame.
+.works {
+  display: grid;
+  gap: var(--space-7) var(--space-5);
+  margin-block-start: var(--space-6);
+}
+
+.work a {
+  display: grid;
+  gap: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.work h3 {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 150ms ease;
+}
+
+.work a:hover h3,
+.bench a:hover h3 {
+  text-decoration-color: var(--accent);
+}
+
+.work p {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.work .work__org {
+  color: var(--text-muted);
+}
+
+.work--lead h3 {
+  font-size: var(--text-xl);
+}
+
+.work--lead p {
+  font-size: var(--text-base);
+}
+
+.stage {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+.stage__head p {
+  max-width: 38rem;
+  margin-block-start: var(--space-3);
+  color: var(--text-muted);
+}
+
+// Text-only results: the finding is the point, so no picture.
+.bench {
+  margin-block-start: var(--space-5);
+}
+
+.bench li {
+  border-block-start: 1px solid var(--border);
+}
+
+.bench a:has(h3),
+.bench--talks li {
+  display: grid;
+  gap: var(--space-1) var(--space-6);
+  padding-block: var(--space-5);
+  color: inherit;
+  text-decoration: none;
+}
+
+.bench h3 {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.bench p {
+  color: var(--text-muted);
+}
+
+.path {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-start: var(--space-6);
+}
+
+.path li {
+  padding-block-start: var(--space-3);
+  border-block-start: 6px solid var(--text);
+}
+
+.path li:last-child {
+  border-color: var(--accent);
+}
+
+.path p {
+  margin-block-start: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.path .path__years {
+  margin: 0 0 var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.speaking {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (max-width: 24rem) {
+  body:not(.home) .brand-mark {
+    width: 1.4em;
+  }
+
+  .site-header__inner,
+  .site-header__end {
+    column-gap: var(--space-1);
+  }
+}
+
+@media (min-width: 64rem) {
+  .sky__reeds {
+    display: block;
+  }
+
+  .intro {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 48rem) {
+  .works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .work--lead {
+    grid-column: 1 / -1;
+  }
+
+  .works:not(.works--stage) .work--lead a {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-5);
+    align-items: end;
+  }
+
+  .bench:not(.bench--talks) a {
+    grid-template-columns: 1fr 2fr;
+    align-items: baseline;
+  }
+
+  .path {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .path li {
+    flex: var(--years) 1 0;
+    padding-inline-end: var(--space-4);
+  }
+
+  .speaking {
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+}

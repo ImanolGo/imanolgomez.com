@@ -42,6 +42,7 @@ place = "Porto"
 date = "Oct 2019"
 featured = true
 summary = "Using light to create an emotional response rather than a realistic effect."
+portrait = true
 image = "talks/porto-tech-hub-2019.jpg"
 alt = "Imanol Gómez speaking on stage at Porto Tech Hub 2019, one hand raised"
 credit = "Still from the Porto Tech Hub 2019 recording."

@@ -2,37 +2,47 @@
 // AGENTS.md rule 8: no hard-coded colour values anywhere else in sass/.
 // Colour pairs are checked for WCAG AA contrast in both themes.
 
-// Dark is the default theme for every visitor, whatever the OS setting.
-// Light only applies when the visitor picks it with the toggle, which sets
-// `data-theme="light"`.
-@mixin theme-dark {
-  color-scheme: dark;
-
-  --bg: #101214;
-  --surface: #181b1e;
-  --text: #ecedee;
-  --text-muted: #a3aab2;
-  --accent: #e5508a;
-  --border: #2a2f35;
-
-  // Focus ring needs 3:1 against both the background and the surface it sits on.
-  --focus-ring: #e5508a;
-}
-
+// Two times of day. Dusk (light) is the default; night applies when the visitor
+// picks it with the toggle, which sets `data-theme="dark"`.
 @mixin theme-light {
   color-scheme: light;
 
-  --bg: #fbf9f6;
-  --surface: #f3f0eb;
-  --text: #17191c;
-  --text-muted: #5c6268;
+  --bg: #f7f6f9;
+  --surface: #eceaf1;
+  --text: #1a1c2e;
+  --text-muted: #565970;
   --accent: #a8174f;
-  --border: #e4dfd8;
+  --border: #d9d7e2;
   --focus-ring: #a8174f;
+
+  // The hero sky, top to horizon, and what is drawn on it.
+  --sky-1: #93a5cb;
+  --sky-2: #c3b7cf;
+  --sky-3: #efbfae;
+  --sky-4: #fad3a0;
+  --bird: #1a1c2e;
+}
+
+@mixin theme-dark {
+  color-scheme: dark;
+
+  --bg: #0f1320;
+  --surface: #191e2f;
+  --text: #eeeef4;
+  --text-muted: #a6aac0;
+  --accent: #f0709c;
+  --border: #2b3147;
+  --focus-ring: #f0709c;
+
+  --sky-1: #0f1320;
+  --sky-2: #182440;
+  --sky-3: #36405f;
+  --sky-4: #7a5062;
+  --bird: #dfe8ff;
 }
 
 :root {
-  @include theme-dark;
+  @include theme-light;
 
   // Font stacks. Jost is self-hosted (sass/_fonts.scss); the rest are fallbacks.
   --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -46,7 +56,7 @@
   --text-xl: clamp(1.375rem, 1.26rem + 0.55vw, 1.625rem);
   --text-2xl: clamp(1.75rem, 1.5rem + 1.1vw, 2.375rem);
   --text-3xl: clamp(2.125rem, 1.7rem + 1.9vw, 3rem);
-  --text-display: clamp(2.75rem, 1.8rem + 4.2vw, 5.25rem);
+  --text-display: clamp(3.25rem, 0.6rem + 11.4vw, 10.5rem);
   --text-statement: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);
 
   // Line heights
@@ -65,12 +75,12 @@
 
   // Layout: prose measure and the width media may break out to.
   --measure: 42rem;
-  --wide: 64rem;
+  --wide: 72rem;
   --card-text-min-height: 18rem;
 
   // Radii
   --radius-sm: 3px;
-  --radius: 8px;
+  --radius: 4px;
   --radius-pill: 999px;
 
   // Focus
@@ -90,6 +100,11 @@
 }
 
 // The visitor's explicit choice from the toggle.
-:root[data-theme="light"] {
-  @include theme-light;
+:root[data-theme="dark"] {
+  @include theme-dark;
+}
+
+// The light work is always shown in the dark, in both themes.
+.stage {
+  @include theme-dark;
 }

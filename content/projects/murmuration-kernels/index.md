@@ -12,6 +12,7 @@ org = "Open source"
 location = ""
 role = "Personal project"
 featured = true
+home = "bench"
 confidential = false
 cover = "cover.jpg"
 cover_alt = "A simulated starling flock above the title One flock, four ways on the GPU, and a bar chart of neighbour-search time per step at 100,000 birds on an RTX 4000 Ada: CUDA C++ 1.24 ms, wgpu 1.54, cuda-oxide 1.64, cuTile Rust tuned 2.59, cuTile Rust defaults 5.57"

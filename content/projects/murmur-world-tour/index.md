@@ -12,6 +12,7 @@ org = "Aakash Odedra Company"
 location = ""
 role = "Software Engineer – Multimedia Dance Show"
 featured = false
+home = "light"
 confidential = false
 cover = "cover.jpg"
 cover_alt = "A dancer in Murmur surrounded by blue-white projected fragments on a dark stage"
